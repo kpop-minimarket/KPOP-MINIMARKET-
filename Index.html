@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPOP MINIMARKET SHOP</title>
+  <style>
+    body{margin:0;font-family:'Poppins',Arial,sans-serif;background:linear-gradient(135deg,#fde2f3,#e9d5ff,#dbeafe);color:#333}
+    header{text-align:center;padding:30px 20px}
+    header h1{margin:0;font-size:32px;letter-spacing:2px;color:#6d28d9}
+    header p{margin-top:6px;color:#555}
+    .container{max-width:1200px;margin:auto;padding:20px}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .product{background:white;border-radius:18px;padding:16px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+    .product img{width:100%;height:180px;object-fit:cover;border-radius:14px}
+    .product h3{margin:10px 0 4px;font-size:16px}
+    .product p{margin:0;font-size:14px;color:#555}
+    .price{font-weight:bold;margin-top:6px;color:#7c3aed}
+    .btn{margin-top:10px;display:inline-block;padding:10px 18px;background:linear-gradient(135deg,#f9a8d4,#a78bfa);color:white;text-decoration:none;border-radius:999px;font-size:14px;border:none;cursor:pointer}
+    .cart{background:white;border-radius:18px;padding:20px;margin-top:30px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+    .cart h2{margin-top:0;color:#7c3aed}
+    .cart ul{padding-left:18px}
+    .cart li{margin-bottom:6px}
+    .remove{color:#ef4444;cursor:pointer;margin-left:6px;font-size:12px}
+    .total{font-weight:bold;margin-top:10px}
+    .checkout-form input,.checkout-form textarea{width:100%;padding:10px;margin-top:8px;border-radius:12px;border:1px solid #ddd;font-family:inherit}
+    footer{text-align:center;padding:20px;font-size:14px;color:#555}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KPOP MINIMARKET</h1>
+    <p>Mini Online Shop • Checkout Otomatis via WhatsApp</p>
+  </header>
+
+  <div class="container">
+    <div class="products">
+      <!-- PRODUK 1 -->
+      <div class="product">
+        <img src="https://via.placeholder.com/300x200" />
+        <h3>Album K-Pop</h3>
+        <p>Original & Sealed</p>
+        <div class="price" data-price="250000">Rp250.000</div>
+        <button class="btn" onclick="addToCart('Album K-Pop',250000)">Tambah</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/300x200" />
+        <h3>Photocard</h3>
+        <p>Official / Fanmade</p>
+        <div class="price" data-price="50000">Rp50.000</div>
+        <button class="btn" onclick="addToCart('Photocard',50000)">Tambah</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/300x200" />
+        <h3>Lightstick</h3>
+        <p>Official</p>
+        <div class="price" data-price="650000">Rp650.000</div>
+        <button class="btn" onclick="addToCart('Lightstick',650000)">Tambah</button>
+      </div>
+        </div>
+
+    <!-- METODE PEMBAYARAN -->
+    <div class="cart">
+      <h2>💳 Metode Pembayaran</h2>
+      <p><b>Transfer Bank / E-Wallet (Manual)</b></p>
+      <ul>
+        <li>BCA: 123456789 a.n KPOP MINIMARKET</li>
+        <li>DANA: 0812xxxxxxx</li>
+        <li>OVO: 0812xxxxxxx</li>
+      </ul>
+      <p>Setelah checkout, kirim bukti transfer via WhatsApp.</p>
+    </div>
+
+    <div class="cart">
+      <h2>🛒 Keranjang</h2>
+      <ul id="cart"></ul>
+      <div class="total" id="total">Total: Rp0</div>
+
+      <div class="checkout-form">
+        <h3>📦 Data Pembeli</h3>
+        <input id="name" placeholder="Nama lengkap" />
+        <input id="phone" placeholder="No WhatsApp" />
+        <textarea id="address" placeholder="Alamat lengkap"></textarea>
+      </div>
+
+      <button class="btn" onclick="checkout()">Checkout & Kirim Pesanan ke WhatsApp</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 KPOP MINIMARKET • Free Shop Website
+  </footer>
+
+<script>
+let cartItems=[];
+
+function addToCart(name,price){
+  cartItems.push({name,price});
+  renderCart();
+}
+
+function removeItem(index){
+  cartItems.splice(index,1);
+  renderCart();
+}
+
+function renderCart(){
+  const cart=document.getElementById('cart');
+  const totalEl=document.getElementById('total');
+  cart.innerHTML='';
+  let total=0;
+  cartItems.forEach((item,i)=>{
+    total+=item.price;
+    const li=document.createElement('li');
+    li.innerHTML=`${item.name} - Rp${item.price.toLocaleString()} <span class="remove" onclick="removeItem(${i})">hapus</span>`;
+    cart.appendChild(li);
+  });
+  totalEl.textContent='Total: Rp'+total.toLocaleString();
+}
+
+function checkout(){
+  if(cartItems.length===0){alert('Keranjang masih kosong');return;}
+  const name=document.getElementById('name').value;
+  const phone=document.getElementById('phone').value;
+  const address=document.getElementById('address').value;
+  if(!name||!phone||!address){alert('Lengkapi data pembeli');return;}
+
+  let message=`Halo KPOP MINIMARKET,%0ASaya mau order:%0A`;
+  cartItems.forEach(i=>{message+=`- ${i.name} Rp${i.price.toLocaleString()}%0A`;});
+  message+=`%0ATotal: Rp${cartItems.reduce((a,b)=>a+b.price,0).toLocaleString()}%0A%0ANama: ${name}%0AAlamat: ${address}%0ANo WA: ${phone}`;
+
+  window.open('https://wa.me/628xxxxxxxxxx?text='+message,'_blank');
+}
+</script>
+</body>
+</html>
